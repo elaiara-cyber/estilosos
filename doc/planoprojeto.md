@@ -83,7 +83,7 @@ A estética oficial do projeto é o tema claro **Rose Pink**, definida no `tailw
 
 ### Fase 2: Desenvolvimento do Back-end ✅ CONCLUÍDA
 * **Arquivos criados:**
-  * `api/iniciar_banco.py` — Tabelas `quiz_estilos`, `quiz_perguntas`, `quiz_opcoes`, `quiz_respostas` com seed de dados (5 estilos, 20 perguntas, 100 opções).
+  * `api/iniciar_banco.py` — Tabelas `quiz_estilos`, `quiz_perguntas`, `quiz_opcoes`, `quiz_sessoes`, `quiz_respostas` com seed de dados (5 estilos, 20 perguntas, 100 opções).
   * `api/src/controladores/quiz_controlador.py` — Lógica de pontuação, cálculo de resultado, listagem de perguntas, criação de sessão e validação de respostas.
   * `api/src/rotas/quiz_rotas.py` — Endpoints RESTful: `POST /api/quiz/sessao`, `GET /api/quiz/perguntas`, `GET /api/quiz/estilos`, `POST /api/quiz/resposta`, `GET /api/quiz/resultado`.
   * `api/src/app.py` — Inclusão do router via `app.include_router(quiz_router, prefix="/api")` e endpoint de health check.
@@ -162,7 +162,7 @@ estilosos/
 | `GET` | `/api/health` | Health check — `{sucesso, mensagem}` | 200 |
 | `GET` | `/api/quiz/perguntas` | 20 perguntas + opções (`{sucesso, dados, total}`) | 200 |
 | `GET` | `/api/quiz/estilos` | 5 arquétipos | 200 |
-| `POST` | `/api/quiz/sessao` | Nova sessão UUID (sem persistência) | 200 |
+| `POST` | `/api/quiz/sessao` | Nova sessão UUID persistida em `quiz_sessoes` | 200 |
 | `POST` | `/api/quiz/resposta` | Upsert `DELETE+INSERT` por sessão; valida FKs | 201 / 404 / 422 |
 | `GET` | `/api/quiz/resultado?sessao_id=...` | `{estilo_principal, pontuacao_principal/total, estilos_secundarios, todas_pontuacoes}` | 200 / 404 / 422 |
 | `GET` | `/{full_path}` | SPA fallback — estáticos ou index.html; 404 JSON se `api*` | 200 / 404 |

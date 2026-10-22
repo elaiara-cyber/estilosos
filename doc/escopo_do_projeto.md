@@ -7,7 +7,7 @@ Desenvolver uma aplicação web interativa onde os usuários respondem a um ques
 
 ## 2. Objetivos Principais
 * **Engajamento do Usuário:** Criar um quiz dinâmico, visual e intuitivo com 3 telas: Onboarding, Quiz e Resultado.
-* **Personalização:** Mapear as respostas do usuário para arquétipos de estilo específicos (Minimalista, Streetwear, Clássico, Boho, Casual Chic).
+* **Personalização:** Mapear as respostas do usuário para arquétipos de estilo específicos (Minimalista, Streetwear, Classico, Boho, Casual Chic).
 * **Resultado Instantâneo:** Entregar o perfil de estilo principal, estilos secundários compatíveis e dicas práticas de vestuário.
 
 ---
@@ -21,13 +21,13 @@ Desenvolver uma aplicação web interativa onde os usuários respondem a um ques
 * Botão CTA "Iniciar Quiz de Estilo" com gradiente rosa.
 
 ### B. Quiz Interativo (20 Perguntas)
-* Série de 20 perguntas de múltipla escolha, cada uma com 5 opções (100 opções no total, seed em `api/iniciar_banco.py`).
+* Série de 20 perguntas de múltipla escolha em 5 categorias temáticas (calçado+bolsa, viagem/estética, estampas/acessórios/cores, rotina/funcionalidade, comportamento/consumo/guarda-roupa), cada uma com 5 opções (100 opções no total, seed em `api/iniciar_banco.py`).
 * Contador `Pergunta X de 20` + barra de progresso animada em gradiente rosa.
 * Opções numeradas com cursor customizado de coração rosa e hover `hover:border-rosaCha`.
 * Carregamento paralelo via `Promise.all`: `GET /api/quiz/perguntas` + `POST /api/quiz/sessao`.
 * Envio assíncrono de cada resposta via `POST /api/quiz/resposta` (upsert por sessão).
 * Estados: `Carregando perguntas...`, `Salvando resposta...`, erro + `Tentar novamente`.
-* Gerenciamento de sessão com UUID único (sem tabela de sessão — apenas `quiz_respostas.sessao_id`).
+* Gerenciamento de sessão com UUID único persistido na tabela `quiz_sessoes` (`POST /api/quiz/sessao`); respostas e resultado exigem sessão existente (`404` caso contrário).
 
 ### C. Página de Resultados
 * Badge `Resultado Calculado via FastAPI + SQLite` + título `Seu Estilo é:`.

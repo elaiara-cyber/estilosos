@@ -76,8 +76,8 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 ### 3.1 Otimizações Implementadas
 
 - **SQLite WAL Mode:** Write-Ahead Logging habilitado para concorrência de leitura/escrita sem bloqueio.
-- **Vite Code Splitting:** Chunk splitting automático por rotas e componentes lazy-loaded.
 - **Tailwind Purge:** Remoção de classes CSS não utilizadas em produção.
+- **Bundle Enxuto:** SPA única com apenas 3 componentes ativos (`Onboarding`, `Quiz`, `ResultadoQuiz`), sem router nem lazy-loading — build simples via `vite build`.
 - **Prepared Statements:** Queries SQL compiladas uma vez e reutilizadas.
 
 ---
@@ -232,7 +232,7 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 | FE-002 | Build Tool | Vite 5.x com HMR (Hot Module Replacement) |
 | FE-003 | CSS | Tailwind CSS 3.x com classes utilitárias |
 | FE-004 | Módulos | ES Modules (`"type": "module"` no package.json) |
-| FE-005 | Fonte | Plus Jakarta Sans (Google Fonts) |
+| FE-005 | Fonte | Plus Jakarta Sans + Fira Code (Google Fonts) |
 | FE-006 | Comunicação | `fetch` API nativa (sem Axios) |
 | FE-007 | Estado | `useState` e `useEffect` (sem Redux/Zustand) |
 | FE-008 | Roteamento | Navegação por estado (`useState`), sem React Router |
@@ -266,7 +266,7 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 | Cor de destaque | `pink-400 (#F472B6)` |
 | Cards | Glassmorphism claro: `bg-white/80 backdrop-blur-2xl rounded-3xl border-white/30` |
 | Botão primário | Gradiente `from-rosaCha via-pink-400 to-rosaBebe`, texto branco, `rounded-2xl` |
-| Tipografia | Plus Jakarta Sans (400–800) |
+| Tipografia | Plus Jakarta Sans (400–800) para textos + Fira Code para código/valores |
 | Animações | `animate-pulse-glow` (orbs), `animate-float` (flutuação), transições em barra de progresso |
 
 ---
