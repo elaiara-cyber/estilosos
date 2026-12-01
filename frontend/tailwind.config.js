@@ -6,9 +6,12 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['Caveat', 'cursive'],
+      },
       colors: {
-        rosaCha: '#FFB6C1',
-        rosaBebe: '#FFC0CB',
+        rosaCha: '#BE185D',
+        rosaBebe: '#FCE7F3',
       },
     },
   },

@@ -1,5 +1,9 @@
 {
+  "acessibilidade": {
+    "pularConteudo": "Saltar al contenido"
+  },
   "navbar": {
+    "idiomas": "Idiomas",
     "selecionarIdioma": "Seleccionar idioma: {{idioma}}",
     "sair": "Salir"
   },
@@ -31,8 +35,8 @@
     "tagPerguntas": "20 Preguntas",
     "tagEstilos": "5 Estilos",
     "tagResultado": "Resultado Instantáneo",
-    "tagStack": "React + FastAPI + SQLite",
-    "cta": "Iniciar Quiz de Estilo",
+    "tagPersonalizado": "Hecho para ti",
+    "cta": "Descubrir mi estilo",
     "desenvolvidoPor": "Desarrollado por"
   },
   "quiz": {

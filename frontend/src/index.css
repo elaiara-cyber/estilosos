@@ -3,16 +3,32 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-gradient-to-b from-rosaCha to-rosaBebe;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  :root {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
   }
-  code, pre {
+
+  body {
+    @apply bg-[#fff9fb] text-slate-900 antialiased;
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid #be185d;
+    outline-offset: 3px;
+  }
+
+  code,
+  pre {
     font-family: 'Fira Code', monospace;
   }
 }
 
-/* Efeitos visuais modernos e glassmorphism */
 .glass-card {
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(16px);
@@ -21,10 +37,9 @@
 }
 
 .glass-card-light {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #fff;
+  border: 1px solid #f7e3eb;
+  box-shadow: 0 24px 70px -38px rgba(111, 34, 67, 0.32);
 }
 
 .glow-python {
@@ -55,4 +70,15 @@
 
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

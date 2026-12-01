@@ -1,5 +1,9 @@
 {
+  "acessibilidade": {
+    "pularConteudo": "Pular para o conteúdo"
+  },
   "navbar": {
+    "idiomas": "Idiomas",
     "selecionarIdioma": "Selecionar idioma: {{idioma}}",
     "sair": "Sair"
   },
@@ -27,12 +31,12 @@
     "badge": "Recomendador de Estilo Pessoal",
     "tituloAntes": "Descubra seu",
     "tituloDestaque": "Estilo",
-    "subtitulo": "Responda um quiz rápido de 20 perguntas e descubra qual arquetipo de estilo combina mais com você. Minimalista, Streetwear, Classico, Boho ou Casual Chic.",
+    "subtitulo": "Responda a 20 perguntas rápidas e descubra qual arquétipo combina com você: Minimalista, Streetwear, Clássico, Boho ou Casual Chic.",
     "tagPerguntas": "20 Perguntas",
     "tagEstilos": "5 Estilos",
     "tagResultado": "Resultado Instantâneo",
-    "tagStack": "React + FastAPI + SQLite",
-    "cta": "Iniciar Quiz de Estilo",
+    "tagPersonalizado": "Feito para você",
+    "cta": "Descobrir meu estilo",
     "desenvolvidoPor": "Desenvolvido por"
   },
   "quiz": {
