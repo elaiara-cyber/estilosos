@@ -38,7 +38,10 @@ def login_controlador(payload: dict):
     conexao = obter_conexao()
     try:
         cursor = conexao.cursor()
-        cursor.execute('SELECT id, email, senha_hash FROM usuarios WHERE email = ?', (email,))
+        cursor.execute(
+            'SELECT id, email, nome_usuario, senha_hash FROM usuarios WHERE email = ?',
+            (email,)
+        )
         usuario = cursor.fetchone()
     finally:
         conexao.close()
@@ -49,7 +52,11 @@ def login_controlador(payload: dict):
     return {
         'sucesso': True,
         'mensagem': 'Login realizado com sucesso!',
-        'usuario': {'id': usuario['id'], 'email': usuario['email']},
+        'usuario': {
+            'id': usuario['id'],
+            'email': usuario['email'],
+            'nome_usuario': usuario['nome_usuario'] or usuario['email'].split('@')[0]
+        },
         'token': gerar_token(usuario['id'], usuario['email'])
     }
 
@@ -57,8 +64,11 @@ def login_controlador(payload: dict):
 def cadastro_controlador(payload: dict):
     email = str(payload.get('email', '')).strip().lower()
     senha = str(payload.get('senha', ''))
+    nome_usuario = str(payload.get('nome_usuario', '')).strip()
 
     erros = _validar(email, senha)
+    if not nome_usuario or len(nome_usuario) < 2 or len(nome_usuario) > 50:
+        erros.append(' nome de usuário inválido (2 a 50 caracteres).')
     if erros:
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -73,8 +83,8 @@ def cadastro_controlador(payload: dict):
             return _erro(status.HTTP_409_CONFLICT, 'Este e-mail já está cadastrado.')
 
         cursor.execute(
-            'INSERT INTO usuarios (email, senha_hash) VALUES (?, ?)',
-            (email, gerar_hash(senha))
+            'INSERT INTO usuarios (email, nome_usuario, senha_hash) VALUES (?, ?, ?)',
+            (email, nome_usuario, gerar_hash(senha))
         )
         conexao.commit()
         usuario_id = cursor.lastrowid
@@ -86,7 +96,7 @@ def cadastro_controlador(payload: dict):
         content={
             'sucesso': True,
             'mensagem': 'Conta criada com sucesso!',
-            'usuario': {'id': usuario_id, 'email': email},
+            'usuario': {'id': usuario_id, 'email': email, 'nome_usuario': nome_usuario},
             'token': gerar_token(usuario_id, email)
         }
     )

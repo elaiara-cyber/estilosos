@@ -40,7 +40,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
       <section className="flex min-h-[calc(100dvh-7.5rem)] items-center justify-center">
         <div role="status" aria-live="polite" className="space-y-4 text-center">
           <div className="w-10 h-10 border-4 border-rosaCha border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-slate-600 text-sm">{t('resultado.carregando')}</p>
+          <p className="text-slate-600 text-sm dark:text-slate-300">{t('resultado.carregando')}</p>
         </div>
       </section>
     )
@@ -71,7 +71,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
             <span className="w-2 h-2 rounded-full bg-rosaCha animate-pulse"></span>
             <span>{t('resultado.badge')}</span>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
             {t('resultado.titulo')}
           </h1>
         </div>
@@ -84,19 +84,19 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
             <h2 className="text-3xl font-bold text-rosaCha sm:text-4xl">
               {estilo.nome}
             </h2>
-            <p className="text-base text-slate-600">
+            <p className="text-base text-slate-600 dark:text-slate-300">
               {t('resultado.pontuacao', { pts: resultado.pontuacao_principal, total: resultado.pontuacao_total })}
             </p>
           </div>
 
-          <p className="text-center text-base leading-7 text-slate-700">
+          <p className="text-center text-base leading-7 text-slate-700 dark:text-slate-300">
             {estilo.descricao}
           </p>
 
           <div className="border-t border-rose-100 pt-6">
             <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-rosaCha">{t('resultado.dicas')}</h3>
             <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-5">
-              <pre className="whitespace-pre-wrap font-sans text-base leading-7 text-slate-700">
+              <pre className="whitespace-pre-wrap font-sans text-base leading-7 text-slate-700 dark:text-slate-300">
                 {estilo.dicas}
               </pre>
             </div>
@@ -105,26 +105,26 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
 
         {secundarios.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-center text-sm font-bold uppercase tracking-wider text-slate-600">{t('resultado.compativeis')}</h3>
+            <h3 className="text-center text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">{t('resultado.compativeis')}</h3>
             <div className="grid sm:grid-cols-2 gap-4">
               {secundarios.map(s => (
-                <div key={s.id} className="space-y-2 rounded-2xl border border-rose-100 bg-white p-6 text-center">
-                  <h4 className="text-lg font-bold text-slate-900">{s.nome}</h4>
-                  <p className="text-sm text-slate-600">{t('resultado.pontos', { pts: s.pontuacao })}</p>
+                <div key={s.id} className="space-y-2 rounded-2xl border border-rose-100 bg-white p-6 text-center dark:border-slate-700 dark:bg-slate-900">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">{s.nome}</h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">{t('resultado.pontos', { pts: s.pontuacao })}</p>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <div className="rounded-2xl border border-rose-100 bg-white p-5 sm:p-6">
-          <h3 className="mb-4 text-center text-sm font-bold uppercase tracking-wider text-slate-600">{t('resultado.pontuacaoCompleta')}</h3>
+        <div className="rounded-2xl border border-rose-100 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:p-6">
+          <h3 className="mb-4 text-center text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">{t('resultado.pontuacaoCompleta')}</h3>
           <div className="space-y-3">
             {Object.entries(pontuacoes).map(([nome, pts]) => {
               const pct = Math.round((pts / resultado.pontuacao_total) * 100)
               return (
                 <div key={nome} className="flex items-center gap-3">
-                  <span className="w-24 shrink-0 truncate text-right text-xs font-bold text-slate-700 sm:w-32 sm:text-sm">{nome}</span>
+                  <span className="w-24 shrink-0 truncate text-right text-xs font-bold text-slate-700 dark:text-slate-300 sm:w-32 sm:text-sm">{nome}</span>
                   <div
                     role="progressbar"
                     aria-label={nome}
@@ -138,7 +138,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
                       style={{ width: `${pct}%` }}
                     ></div>
                   </div>
-                  <span className="w-12 text-right text-sm font-semibold tabular-nums text-slate-600">{pct}%</span>
+                  <span className="w-12 text-right text-sm font-semibold tabular-nums text-slate-600 dark:text-slate-300">{pct}%</span>
                 </div>
               )
             })}

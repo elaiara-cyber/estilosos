@@ -15,20 +15,20 @@ export default function Onboarding({ aoIniciar }) {
           </div>
 
           <div className="space-y-5">
-            <h1 className="max-w-2xl text-balance text-5xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-2xl text-balance text-5xl font-bold leading-[1.08] tracking-tight text-slate-900 dark:text-slate-100 sm:text-6xl lg:text-7xl">
               {t('onboarding.tituloAntes')}{' '}
               <span className="font-display text-rosaCha">{t('onboarding.tituloDestaque')}</span>
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
+            <p className="max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
               {t('onboarding.subtitulo')}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2.5 text-sm font-semibold">
-            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700">{t('onboarding.tagPerguntas')}</span>
-            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700">{t('onboarding.tagEstilos')}</span>
-            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700">{t('onboarding.tagResultado')}</span>
-            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700">{t('onboarding.tagPersonalizado')}</span>
+            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{t('onboarding.tagPerguntas')}</span>
+            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{t('onboarding.tagEstilos')}</span>
+            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{t('onboarding.tagResultado')}</span>
+            <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{t('onboarding.tagPersonalizado')}</span>
           </div>
 
           <button
@@ -42,15 +42,15 @@ export default function Onboarding({ aoIniciar }) {
             </svg>
           </button>
 
-          <p className="text-sm text-slate-500">
-            {t('onboarding.desenvolvidoPor')} <strong className="font-semibold text-slate-700">Laiara Emanuelly</strong> &amp; <strong className="font-semibold text-slate-700">Yasmim Ribeiro</strong>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {t('onboarding.desenvolvidoPor')} <strong className="font-semibold text-slate-700 dark:text-slate-300">Laiara Emanuelly</strong> &amp; <strong className="font-semibold text-slate-700 dark:text-slate-300">Yasmim Ribeiro</strong>
           </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <div className="absolute -left-5 top-16 h-28 w-28 rounded-full border border-rose-200/80 sm:-left-8 sm:h-40 sm:w-40"></div>
           <div className="absolute -bottom-6 -right-4 h-32 w-32 rounded-full bg-rose-200/60 blur-2xl sm:-right-8 sm:h-48 sm:w-48"></div>
-          <div className="relative overflow-hidden rounded-[2rem] border border-rose-100 bg-white p-4 shadow-[0_32px_80px_-40px_rgba(111,34,67,0.4)] sm:p-6">
+          <div className="relative overflow-hidden rounded-[2rem] border border-rose-100 bg-white p-4 shadow-[0_32px_80px_-40px_rgba(111,34,67,0.4)] dark:border-slate-700 dark:bg-slate-900 sm:p-6">
             <div className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-rose-100 via-pink-50 to-orange-50 p-6 sm:min-h-[27rem] sm:p-8">
               <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[34px] border-white/50"></div>
               <div className="absolute -bottom-24 -left-14 h-64 w-64 rounded-full bg-rose-200/60"></div>

@@ -87,7 +87,7 @@ export default function Quiz({ aoFinalizar }) {
       <section className="flex min-h-[calc(100dvh-7.5rem)] items-center justify-center">
         <div role="status" aria-live="polite" className="space-y-4 text-center">
           <div className="w-10 h-10 border-4 border-rosaCha border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-slate-600 text-sm">{t('quiz.carregando')}</p>
+          <p className="text-slate-600 text-sm dark:text-slate-300">{t('quiz.carregando')}</p>
         </div>
       </section>
     )
@@ -98,7 +98,7 @@ export default function Quiz({ aoFinalizar }) {
       <section className="flex min-h-[calc(100dvh-7.5rem)] items-center justify-center px-4">
         <div className="text-center space-y-4">
           <p role="alert" className="text-sm text-red-800">{erro}</p>
-          <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-gray-100 transition">
+          <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-gray-100 transition dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
             {t('quiz.tentarNovamente')}
           </button>
         </div>
@@ -115,7 +115,7 @@ export default function Quiz({ aoFinalizar }) {
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-bold text-rosaCha">{t('quiz.progresso', { atual: indiceAtual + 1, total: perguntas.length })}</span>
-            <span className="text-xs font-medium text-slate-500">{Math.round(progresso)}%</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{Math.round(progresso)}%</span>
           </div>
           <div
             role="progressbar"
@@ -133,7 +133,7 @@ export default function Quiz({ aoFinalizar }) {
         </div>
 
         <div className="glass-card-light space-y-7 rounded-[2rem] p-5 sm:p-9">
-          <h2 className="text-center text-xl font-bold leading-relaxed text-slate-900 sm:text-2xl">
+          <h2 className="text-center text-xl font-bold leading-relaxed text-slate-900 dark:text-slate-100 sm:text-2xl">
             {textoPergunta(pergunta)}
           </h2>
 
@@ -144,9 +144,9 @@ export default function Quiz({ aoFinalizar }) {
                 onClick={() => selecionarOpcao(pergunta.id, opcao.id)}
                 disabled={enviando}
                 aria-busy={enviando}
-                className="group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-base font-semibold text-slate-800 transition hover:border-rosaCha hover:bg-rose-50/60 active:scale-[0.995] disabled:cursor-wait disabled:opacity-60 sm:px-5"
+                className="group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-base font-semibold text-slate-800 transition hover:border-rosaCha hover:bg-rose-50/60 active:scale-[0.995] disabled:cursor-wait disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 sm:px-5"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-bold text-slate-600 transition group-hover:border-rosaCha group-hover:bg-white group-hover:text-rosaCha">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-bold text-slate-600 transition group-hover:border-rosaCha group-hover:bg-white group-hover:text-rosaCha dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:group-hover:bg-slate-800">
                   {pergunta.opcoes.indexOf(opcao) + 1}
                 </span>
                 <span className="min-w-0 flex-1">{textoOpcao(pergunta, opcao)}</span>

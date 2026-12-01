@@ -7,11 +7,24 @@
     "selecionarIdioma": "Select language: {{idioma}}",
     "sair": "Log out"
   },
+  "sidebar": {
+    "abrir": "Open my profile",
+    "fechar": "Close menu",
+    "titulo": "User area",
+    "meusQuizes": "My quizzes",
+    "carregando": "Loading history...",
+    "vazio": "You haven't completed any quiz yet.",
+    "resultado": "Result",
+    "respostas": "answers",
+    "erro": "Could not load your history."
+  },
   "login": {
     "tituloEntrar": "Welcome back!",
     "tituloCadastrar": "Create your account",
     "subtituloEntrar": "Sign in with your email and password to find out which style is yours.",
     "subtituloCadastrar": "Register an email and a password to start the style quiz.",
+    "nomeUsuario": "Username",
+    "placeholderNomeUsuario": "What should we call you?",
     "email": "Email",
     "senha": "Password",
     "placeholderEmail": "you@email.com",

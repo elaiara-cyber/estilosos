@@ -50,12 +50,15 @@ def inicializar_banco():
 
         CREATE TABLE IF NOT EXISTS quiz_sessoes (
             id          TEXT PRIMARY KEY,
-            criada_em   TEXT DEFAULT (datetime('now','localtime'))
+            criada_em   TEXT DEFAULT (datetime('now','localtime')),
+            usuario_id  INTEGER,
+            FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
         );
 
         CREATE TABLE IF NOT EXISTS usuarios (
             id          INTEGER PRIMARY KEY AUTOINCREMENT,
             email       TEXT    NOT NULL UNIQUE,
+            nome_usuario TEXT NOT NULL DEFAULT '',
             senha_hash  TEXT    NOT NULL,
             criado_em   TEXT    DEFAULT (datetime('now','localtime'))
         );
@@ -64,6 +67,20 @@ def inicializar_banco():
         CREATE INDEX IF NOT EXISTS idx_quiz_respostas_sessao ON quiz_respostas(sessao_id);
         CREATE UNIQUE INDEX IF NOT EXISTS idx_usuarios_email ON usuarios(email);
     ''')
+
+    colunas_usuarios = {linha[1] for linha in cursor.execute('PRAGMA table_info(usuarios)')}
+    if 'nome_usuario' not in colunas_usuarios:
+        cursor.execute("ALTER TABLE usuarios ADD COLUMN nome_usuario TEXT")
+    cursor.execute(
+        "UPDATE usuarios SET nome_usuario = substr(email, 1, instr(email || '@', '@') - 1) "
+        "WHERE nome_usuario IS NULL OR trim(nome_usuario) = ''"
+    )
+
+    colunas_sessoes = {linha[1] for linha in cursor.execute('PRAGMA table_info(quiz_sessoes)')}
+    if 'usuario_id' not in colunas_sessoes:
+        cursor.execute('ALTER TABLE quiz_sessoes ADD COLUMN usuario_id INTEGER')
+
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_quiz_sessoes_usuario ON quiz_sessoes(usuario_id)')
 
     _popular_dados_quiz(conexao)
     _popular_usuario_demo(conexao)
@@ -283,8 +300,8 @@ def _popular_usuario_demo(conexao):
 
     from src.utilitarios.senhas import gerar_hash
     cursor.execute(
-        'INSERT INTO usuarios (email, senha_hash) VALUES (?, ?)',
-        (email, gerar_hash(senha))
+        'INSERT INTO usuarios (email, nome_usuario, senha_hash) VALUES (?, ?, ?)',
+        (email, 'Usuário Demo', gerar_hash(senha))
     )
     conexao.commit()
     print(f"Usuário demo criado: {email} (credenciais em api/.env)")

@@ -7,11 +7,24 @@
     "selecionarIdioma": "Selecionar idioma: {{idioma}}",
     "sair": "Sair"
   },
+  "sidebar": {
+    "abrir": "Abrir meu perfil",
+    "fechar": "Fechar menu",
+    "titulo": "Área do usuário",
+    "meusQuizes": "Meus quizzes",
+    "carregando": "Carregando histórico...",
+    "vazio": "Você ainda não concluiu nenhum quiz.",
+    "resultado": "Resultado",
+    "respostas": "respostas",
+    "erro": "Não foi possível carregar seu histórico."
+  },
   "login": {
     "tituloEntrar": "Bem-vinda(o) de volta!",
     "tituloCadastrar": "Crie sua conta",
     "subtituloEntrar": "Entre com seu e-mail e senha para descobrir qual estilo é o seu.",
     "subtituloCadastrar": "Cadastre um e-mail e uma senha para começar o quiz de estilo.",
+    "nomeUsuario": "Nome de usuário",
+    "placeholderNomeUsuario": "Como você quer ser chamado?",
     "email": "E-mail",
     "senha": "Senha",
     "placeholderEmail": "seu@email.com",

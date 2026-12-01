@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 export default function Login({ aoEntrar }) {
   const { t } = useTranslation()
   const [modo, setModo] = useState('entrar')
+  const [nomeUsuario, setNomeUsuario] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -28,7 +29,11 @@ export default function Login({ aoEntrar }) {
       const resposta = await fetch(rota, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, senha })
+        body: JSON.stringify({
+          email,
+          senha,
+          ...(cadastrando ? { nome_usuario: nomeUsuario } : {})
+        })
       })
       const dados = await resposta.json().catch(() => ({}))
 
@@ -60,17 +65,37 @@ export default function Login({ aoEntrar }) {
               <span className="h-1.5 w-1.5 rounded-full bg-rosaCha" aria-hidden="true"></span>
               <span>{t('onboarding.badge')}</span>
             </div>
-            <h1 className="pt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="pt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
               {cadastrando ? t('login.tituloCadastrar') : t('login.tituloEntrar')}
             </h1>
-            <p className="text-base leading-relaxed text-slate-600">
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
               {cadastrando ? t('login.subtituloCadastrar') : t('login.subtituloEntrar')}
             </p>
           </div>
 
           <form onSubmit={enviar} className="space-y-5">
+            {cadastrando && (
+              <div className="space-y-1.5">
+                <label htmlFor="login-nome" className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                  {t('login.nomeUsuario')}
+                </label>
+                <input
+                  id="login-nome"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  minLength={2}
+                  maxLength={50}
+                  value={nomeUsuario}
+                  onChange={(e) => setNomeUsuario(e.target.value)}
+                  placeholder={t('login.placeholderNomeUsuario')}
+                  className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400 transition hover:border-slate-300 focus:border-rosaCha focus:outline-none focus:ring-2 focus:ring-rosaCha/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+                />
+              </div>
+            )}
+
             <div className="space-y-1.5">
-              <label htmlFor="login-email" className="text-sm font-bold text-slate-700">
+              <label htmlFor="login-email" className="text-sm font-bold text-slate-700 dark:text-slate-300">
                 {t('login.email')}
               </label>
               <input
@@ -81,12 +106,12 @@ export default function Login({ aoEntrar }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t('login.placeholderEmail')}
-                className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400 transition hover:border-slate-300 focus:border-rosaCha focus:outline-none focus:ring-2 focus:ring-rosaCha/20"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400 transition hover:border-slate-300 focus:border-rosaCha focus:outline-none focus:ring-2 focus:ring-rosaCha/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="login-senha" className="text-sm font-bold text-slate-700">
+              <label htmlFor="login-senha" className="text-sm font-bold text-slate-700 dark:text-slate-300">
                 {t('login.senha')}
               </label>
               <input
@@ -98,7 +123,7 @@ export default function Login({ aoEntrar }) {
                 value={senha}
                 onChange={(e) => setSenha(e.target.value)}
                 placeholder={t('login.placeholderSenha')}
-                className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400 transition hover:border-slate-300 focus:border-rosaCha focus:outline-none focus:ring-2 focus:ring-rosaCha/20"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400 transition hover:border-slate-300 focus:border-rosaCha focus:outline-none focus:ring-2 focus:ring-rosaCha/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
               />
             </div>
 
@@ -131,7 +156,7 @@ export default function Login({ aoEntrar }) {
               {cadastrando ? t('login.trocarParaEntrar') : t('login.trocarParaCadastrar')}
             </button>
 
-            <p className="break-words text-xs text-slate-500">
+            <p className="break-words text-xs text-slate-500 dark:text-slate-400">
               {t('login.demo', { email: 'demo@estilosos.com', senha: 'estilosos123' })}
             </p>
           </div>
