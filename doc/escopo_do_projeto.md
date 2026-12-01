@@ -43,7 +43,7 @@ Desenvolver uma aplicação web interativa onde os usuários respondem a um ques
 * **Responsividade:** Design totalmente adaptado para dispositivos móveis (smartphones e tablets) e desktops.
 * **Desempenho:** Comunicação assíncrona via `fetch` com a API FastAPI.
 * **Usabilidade:** Interface limpa, moderna e alinhada ao universo da moda com tema visual Rose Pink (glassmorphism claro).
-* **Segurança:** Sanitização de dados contra ataques XSS via `html.escape` no backend.
+* **Segurança:** Validação de entradas, utilitário de sanitização (`html.escape`), headers de segurança e rate limit por IP nas rotas `/api`.
 
 ---
 

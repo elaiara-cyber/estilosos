@@ -77,7 +77,7 @@ Segundo a especificação UML 2.5.1 (seção 18.1), um *Actor* especifica um pap
 
 | Código | Categoria | Descrição / Restrição Técnica | Métrica / Critério |
 |---|---|---|---|
-| **RNF-001** | Segurança | Sanitização de dados contra ataques XSS no backend FastAPI via `html.escape` em validadores Pydantic. | Zero vulnerabilidade XSS |
+| **RNF-001** | Segurança | Validação de entradas no backend FastAPI, utilitário `sanitizar()` (`html.escape`), headers de segurança e rate limit por IP nas rotas `/api`. | Zero vulnerabilidade XSS; `429` ao exceder limite |
 | **RNF-002** | Desempenho & Banco | Utilização do banco de dados relacional SQLite configurado com modo WAL (Write-Ahead Logging). | Resposta `< 200ms` |
 | **RNF-003** | Arquitetura | Comunicação assíncrona entre React 18 e FastAPI via requisições `fetch` com CORS ativo. | Interatividade SPA sem reload |
 | **RNF-004** | Usabilidade & UI | Design reativo na paleta de cores Rose Pink, responsivo em dispositivos móveis com Tailwind CSS v3. | 100% Responsivo |

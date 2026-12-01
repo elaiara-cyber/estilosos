@@ -45,10 +45,13 @@ A aplicação compreende um módulo principal:
 - **Quiz Interativo de Estilo:** 20 perguntas de múltipla escolha (5 opções cada, 100 opções no total), contador `Pergunta X de 20`, barra de progresso animada (`duration-500 ease-out`) e navegação fluida entre questões. Cada opção exibe número, cursor customizado em formato de coração rosa e hover `hover:border-rosaCha`. Carregamento paralelo de perguntas + sessão via `Promise.all`.
 - **Página de Resultados Detalhada:** Badge `Resultado Calculado via FastAPI + SQLite`, título `Seu Estilo é:`, arquétipo vencedor com ícone 5xl, `X pontos de Y possíveis`, descrição completa, bloco `Dicas Práticas`, até 2 estilos secundários em grid (`Estilos Compatíveis`) e `Pontuação Completa` com barras em percentual (`%`) em gradiente rosa (`duration-700`). Botão `Refazer Quiz 🔄`.
 - **Estados de Feedback:** Spinners em `rosaCha` com textos `Carregando perguntas...`, `Salvando resposta...` e `Calculando seu estilo...`; telas de erro com botão `Tentar novamente` / `Refazer Quiz`.
-- **Validação e Segurança de Dados:** Sanitização contra XSS com `html.escape` em `api/src/utilitarios/validadores.py`; validação de `sessao_id` (mín. 5 chars), `pergunta_id`/`opcao_id` inteiros com retorno `422/404/201`; proteção contra SQL injection via Prepared Statements (`?`).
+- **Validação e Segurança de Dados:** Validação de `sessao_id` (5 a 100 chars), `pergunta_id`/`opcao_id` inteiros com retorno `422/404/201`; utilitário `sanitizar()` com `html.escape` em `api/src/utilitarios/validadores.py`; proteção contra SQL injection via Prepared Statements (`?`).
+- **Middlewares de Borda:** `SecurityHeadersMiddleware` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) e `RateLimitMiddleware` (60 requisições/min por IP nas rotas `/api`, configurável por `RATE_LIMIT_PER_MINUTE`, retornando `429`).
 - **Arquitetura Full-Stack Integrada:** Comunicação assíncrona via `fetch` nativo (sem Axios/Router — navegação por `useState` em `App.jsx`: `landing → quiz → resultado`) entre frontend React 18 e backend Python FastAPI com CORS configurado via `ORIGEM_PERMITIDA` e proxy Vite `/api → localhost:3000` em dev; em produção o FastAPI serve `frontend/dist` (fallback SPA `/{full_path}`) na porta 3000.
 - **Identidade Visual Rose Pink:** Gradiente de fundo `from-rosaCha (#FFB6C1) to-rosaBebe (#FFC0CB)`, destaque em `pink-400 (#F472B6)`, cards glassmorphism (`glass-card-light`, `backdrop-blur-2xl`, `rounded-3xl`, `border-white/30`), botões com gradiente rosa, tipografia Plus Jakarta Sans (textos) + Fira Code (código/valores) via Google Fonts no `index.html`, e animações `animate-pulse-glow` (4s) / `animate-float` (6s).
-- **Código enxuto:** apenas 3 componentes ativos (`Onboarding`, `Quiz`, `ResultadoQuiz`); arquivos legados não utilizados foram removidos do repositório.
+- **Internacionalização (i18n) com Bandeiras:** Menu superior (`Navbar.jsx`) com bandeiras 🇧🇷 🇺🇸 🇪🇸 que trocam o idioma da interface em tempo real via `i18next` + `react-i18next` (`src/i18n/`: `config.js`, `pt.json`, `en.json`, `es.json`), com preferência salva no `localStorage` (`estilosos_idioma`) e atualização do atributo `<html lang>`. Apenas os textos da interface do frontend foram traduzidos — conteúdo vindo da API (perguntas, opções e estilos) permanece inalterado.
+- **Login com E-mail e Senha:** Tela de login/cadastro (`Login.jsx`) que bloqueia o quiz — sem entrar, o Onboarding não aparece. Backend FastAPI valida em `POST /api/auth/login` e `POST /api/auth/cadastro` contra a tabela `usuarios` (`api/db/landing.db`) com senha guardada em **PBKDF2-SHA256** (`api/src/utilitarios/senhas.py`), retornando `200/201/401/409/422`. Usuário demo criado no seed: `demo@estilosos.com` / `estilosos123`; sessão do usuário (e saída) persistida no `localStorage` (`estilosos_usuario`).
+- **Código enxuto:** 5 componentes ativos (`Login`, `Onboarding`, `Quiz`, `ResultadoQuiz`, `Navbar`); arquivos legados não utilizados foram removidos do repositório.
 
 ---
 
@@ -71,6 +74,7 @@ A aplicação compreende um módulo principal:
 - **Vite 5** — Ferramenta de build de última geração com Hot Module Replacement (HMR) instantâneo e proxy de desenvolvimento `/api → :3000`.
 - **Tailwind CSS v3** — Framework CSS utilitário para estilização rápida, responsiva e elegante.
 - **JSX & React Hooks** — Gerenciamento de estado (`useState`, `useEffect`), navegação por estado (sem React Router) e integração assíncrona com a API via `fetch` nativo com `Promise.all`.
+- **i18next & react-i18next** — Internacionalização do frontend com suporte a Português (padrão), Inglês e Espanhol, resources em JSON e persistência da preferência no `localStorage`.
 
 ### Backend (Python 3 + FastAPI + SQLite)
 - **Python 3.13** — Linguagem principal de desenvolvimento do backend.
@@ -89,38 +93,48 @@ A aplicação compreende um módulo principal:
 estilosos/
 ├ api/                          # Backend API RESTful em Python
 │   ├── db/                       # Banco de dados SQLite (criado em runtime, ignorado no git)
-│   │   └── landing.db            # Arquivo da base de dados local (tabelas quiz_*)
+│   │   └── landing.db            # Base local (tabelas quiz_* e usuarios)
 │   ├── src/
 │   │   ├── __init__.py
-│   │   ├── app.py                # FastAPI app, CORS, SPA fallback e estáticos
-│   │   ├── server.py / server.js # Legados — entrypoints antigos, não usados (uso atual: main.py)
+│   │   ├── app.py                # FastAPI app, CORS, middlewares, SPA fallback e estáticos
 │   │   ├── config/
 │   │   │   └── conexao_banco.py  # Conexão SQLite (dict_factory, WAL + foreign_keys ON)
 │   │   ├── controladores/
+│   │   │   ├── auth_controlador.py   # Login e cadastro (validação 401/409/422)
 │   │   │   └── quiz_controlador.py  # Lógica do quiz (sessão UUID, respostas, resultado)
 │   │   ├── rotas/
+│   │   │   ├── auth_rotas.py      # Endpoints de autenticação (/api/auth/*)
 │   │   │   └── quiz_rotas.py     # Endpoints HTTP do quiz (/api/quiz/*)
+│   │   ├── middlewares/
+│   │   │   └── seguranca.py      # SecurityHeaders + RateLimit (429)
 │   │   └── utilitarios/
+│   │       ├── senhas.py         # Hash/verificação de senha (PBKDF2-SHA256)
 │   │       └── validadores.py    # sanitizar() com html.escape
-│   ├── iniciar_banco.py          # Criação das tabelas quiz_* + seed (5 estilos, 20 perguntas, 100 opções)
+│   ├── iniciar_banco.py          # Tabelas quiz_* + usuarios + seed (5 estilos, 20 perguntas, 100 opções, usuário demo)
 │   ├── main.py                   # Ponto de entrada Uvicorn (PORT=3000, inicializa banco)
-│   ├── requirements.txt          # fastapi, uvicorn, pydantic, python-dotenv
-│   └── package.json              # Atalho legado (scripts start/dev → main.py)
+│   └── requirements.txt          # fastapi, uvicorn, pydantic, python-dotenv
 │
 ├ frontend/                     # Frontend Reativo em React 18 + Vite
 │   ├── src/
 │   │   ├── components/           # Componentes React (todos ativos)
+│   │   │   ├── Login.jsx         # Login/cadastro (e-mail + senha), bloqueia o quiz
+│   │   │   ├── Navbar.jsx        # Menu superior com bandeiras de idioma (pt/en/es) e sair
 │   │   │   ├── Onboarding.jsx    # Tela inicial do quiz (badge, título, CTA)
 │   │   │   ├── Quiz.jsx          # Quiz com progresso, cursor coração, fetch paralelo
 │   │   │   └── ResultadoQuiz.jsx # Resultado (principal, compatíveis, barras %)
-│   │   ├── App.jsx               # Navegação por estado: landing → quiz → resultado
-│   │   ├── main.jsx              # Entry React (StrictMode)
+│   │   ├── i18n/                 # Internacionalização (i18next)
+│   │   │   ├── config.js         # Init do i18next + localStorage (estilosos_idioma)
+│   │   │   ├── pt.json           # Traduções em Português (padrão 🇧🇷)
+│   │   │   ├── en.json           # Traduções em Inglês (EUA 🇺🇸)
+│   │   │   └── es.json           # Traduções em Espanhol (Espanha 🇪🇸)
+│   │   ├── App.jsx               # Gate de login + navegação por estado: login → landing → quiz → resultado
+│   │   ├── main.jsx              # Entry React (StrictMode) + carregamento do i18n
 │   │   └── index.css             # Gradiente global, glass-card/light, animate-float/pulse-glow
 │   ├── index.html                # Montagem HTML + Google Fonts (Plus Jakarta Sans + Fira Code)
 │   ├── vite.config.js            # Vite + proxy /api -> http://localhost:3000 (porta 5173)
 │   ├── tailwind.config.js        # Cores rosaCha #FFB6C1, rosaBebe #FFC0CB
 │   ├── postcss.config.js
-│   └── package.json              # react, react-dom, vite, tailwindcss
+│   └── package.json              # react, react-dom, vite, tailwindcss, i18next, react-i18next
 │
 ├ doc/                          # Documentação técnica do projeto
 │   ├── dados_projeto.md
@@ -210,13 +224,19 @@ Caso prefira compilar a aplicação React e servir tudo através do servidor Pyt
 
 ## Endpoints da API RESTful
 
-Resposta padrão sucesso: `{sucesso: true, dados, mensagem/total}`. Erros: `{sucesso: false, mensagem, erros?}` com status `404/422/500`.
+Resposta padrão sucesso: `{sucesso: true, dados/usuario, mensagem/total}`. Erros: `{sucesso: false, mensagem, erros?}` com status `401/404/409/422/429/500`. Rotas `/api` estão sujeitas a rate limit por IP (`RATE_LIMIT_PER_MINUTE`, padrão 60) e recebem headers de segurança via middleware.
 
 ### Sistema
 | Metodo | Rota | Descricao | Status |
 |---|---|---|---|
 | `GET` | `/api/health` | Health Check (`{sucesso, mensagem}`) | 200 |
 | `GET` | `/{full_path}` | SPA fallback — serve `frontend/dist` ou `index.html`; `404` JSON se `full_path` começar com `api` | 200/404 |
+
+### Autenticação
+| Metodo | Rota | Descricao | Status |
+|---|---|---|---|
+| `POST` | `/api/auth/login` | Login (`{email, senha}`) validado contra a tabela `usuarios` (PBKDF2-SHA256) — retorna `{sucesso, usuario: {id, email}}` | 200 / 401 / 422 |
+| `POST` | `/api/auth/cadastro` | Criar conta (`{email, senha}` min 6) — e-mail único | 201 / 409 / 422 |
 
 ### Quiz de Estilo
 | Metodo | Rota | Descricao | Status |

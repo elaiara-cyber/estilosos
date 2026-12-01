@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { cabecalhosAuth, sairSeNaoAutenticado } from '../api'
 
 export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
+  const { t } = useTranslation()
   const [resultado, setResultado] = useState(null)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
@@ -8,16 +11,23 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
   useEffect(() => {
     const carregarResultado = async () => {
       try {
-        const resposta = await fetch(`/api/quiz/resultado?sessao_id=${sessaoId}`)
+        const resposta = await fetch(`/api/quiz/resultado?sessao_id=${sessaoId}`, {
+          headers: cabecalhosAuth()
+        })
+
+        if (sairSeNaoAutenticado(resposta)) {
+          return
+        }
+
         const dados = await resposta.json()
 
         if (dados.sucesso) {
           setResultado(dados.dados)
         } else {
-          setErro(dados.mensagem || 'Erro ao calcular resultado.')
+          setErro(dados.mensagem || t('resultado.erroCalcular'))
         }
       } catch (err) {
-        setErro('Erro de conexao com a API.')
+        setErro(t('erros.conexao'))
       } finally {
         setCarregando(false)
       }
@@ -30,7 +40,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
       <section className="min-h-[80vh] flex items-center justify-center">
         <div className="text-center space-y-4">
           <div className="w-10 h-10 border-4 border-rosaCha border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-slate-600 text-sm">Calculando seu estilo...</p>
+          <p className="text-slate-600 text-sm">{t('resultado.carregando')}</p>
         </div>
       </section>
     )
@@ -42,7 +52,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
         <div className="text-center space-y-4">
           <p className="text-red-400 text-sm">{erro}</p>
           <button onClick={aoRefazer} className="px-4 py-2 rounded-xl bg-white border border-white/30 text-slate-700 text-sm font-semibold hover:bg-gray-100 transition">
-            Refazer Quiz
+            {t('resultado.refazer')}
           </button>
         </div>
       </section>
@@ -61,10 +71,10 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-white/30 text-xs font-bold text-rosaCha">
             <span className="w-2 h-2 rounded-full bg-rosaCha animate-pulse"></span>
-            <span>Resultado Calculado via FastAPI + SQLite</span>
+            <span>{t('resultado.badge')}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-gray-800 tracking-tight">
-            Seu Estilo é:
+            {t('resultado.titulo')}
           </h1>
         </div>
 
@@ -75,7 +85,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
               {estilo.nome}
             </h2>
             <p className="text-sm text-slate-500">
-              {resultado.pontuacao_principal} pontos de {resultado.pontuacao_total} possíveis
+              {t('resultado.pontuacao', { pts: resultado.pontuacao_principal, total: resultado.pontuacao_total })}
             </p>
           </div>
 
@@ -84,7 +94,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
           </p>
 
           <div className="border-t border-white/20 pt-6">
-            <h3 className="text-sm font-bold text-rosaCha uppercase tracking-wider mb-3">Dicas Práticas</h3>
+            <h3 className="text-sm font-bold text-rosaCha uppercase tracking-wider mb-3">{t('resultado.dicas')}</h3>
             <div className="bg-white rounded-xl p-5 border border-white/30">
               <pre className="text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">
                 {estilo.dicas}
@@ -95,13 +105,13 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
 
         {secundarios.length > 0 && (
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider text-center">Estilos Compatíveis</h3>
+            <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider text-center">{t('resultado.compativeis')}</h3>
             <div className="grid sm:grid-cols-2 gap-4">
               {secundarios.map(s => (
                 <div key={s.id} className="bg-white backdrop-blur-xl p-6 rounded-2xl border border-white/30 text-center space-y-2">
                   <span className="text-2xl">{s.icone}</span>
                   <h4 className="text-lg font-bold text-gray-800">{s.nome}</h4>
-                  <p className="text-xs text-slate-500">{s.pontuacao} pontos</p>
+                  <p className="text-xs text-slate-500">{t('resultado.pontos', { pts: s.pontuacao })}</p>
                 </div>
               ))}
             </div>
@@ -109,7 +119,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
         )}
 
         <div className="bg-white backdrop-blur-xl p-6 rounded-2xl border border-white/30">
-          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4 text-center">Pontuação Completa</h3>
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4 text-center">{t('resultado.pontuacaoCompleta')}</h3>
           <div className="space-y-3">
             {Object.entries(pontuacoes).map(([nome, pts]) => {
               const pct = Math.round((pts / resultado.pontuacao_total) * 100)
@@ -134,7 +144,7 @@ export default function ResultadoQuiz({ sessaoId, aoRefazer }) {
             onClick={aoRefazer}
             className="px-8 py-4 rounded-2xl bg-gradient-to-r from-rosaCha via-pink-400 to-rosaBebe hover:from-rosaCha hover:to-pink-400 text-white font-extrabold text-base transition duration-300 shadow-xl shadow-rosaCha/25 hover:shadow-rosaCha/40 flex items-center gap-2"
           >
-            <span>Refazer Quiz</span>
+            <span>{t('resultado.refazer')}</span>
             <span>🔄</span>
           </button>
         </div>

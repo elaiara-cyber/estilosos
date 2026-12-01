@@ -1,6 +1,11 @@
 import os
 import sqlite3
 
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
+
+
 def inicializar_banco():
     caminho_base = os.path.dirname(os.path.abspath(__file__))
     pasta_db = os.path.join(caminho_base, 'db')
@@ -48,11 +53,20 @@ def inicializar_banco():
             criada_em   TEXT DEFAULT (datetime('now','localtime'))
         );
 
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            email       TEXT    NOT NULL UNIQUE,
+            senha_hash  TEXT    NOT NULL,
+            criado_em   TEXT    DEFAULT (datetime('now','localtime'))
+        );
+
         CREATE INDEX IF NOT EXISTS idx_quiz_opcoes_pergunta ON quiz_opcoes(pergunta_id);
         CREATE INDEX IF NOT EXISTS idx_quiz_respostas_sessao ON quiz_respostas(sessao_id);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_usuarios_email ON usuarios(email);
     ''')
 
     _popular_dados_quiz(conexao)
+    _popular_usuario_demo(conexao)
 
     # Backfill: registra sessões antigas que já têm respostas mas
     # foram criadas antes da tabela quiz_sessoes existir.
@@ -63,6 +77,13 @@ def inicializar_banco():
 
     conexao.commit()
     conexao.close()
+
+    # Banco agora guarda senhas de usuários: restringe a leitura/escrita ao dono.
+    try:
+        os.chmod(caminho_banco, 0o600)
+    except OSError:
+        pass
+
     print("Banco de dados inicializado com sucesso no SQLite (Python).")
 
 
@@ -247,6 +268,27 @@ def _popular_dados_quiz(conexao):
         'INSERT INTO quiz_opcoes (pergunta_id, texto, estilos_pontos) VALUES (?, ?, ?)',
         opcoes
     )
+
+def _popular_usuario_demo(conexao):
+    email = (os.getenv('USUARIO_DEMO_EMAIL') or '').strip().lower()
+    senha = os.getenv('USUARIO_DEMO_SENHA') or ''
+    if not email or not senha:
+        print("Seed de usuário demo ignorado (USUARIO_DEMO_EMAIL/USUARIO_DEMO_SENHA não configurados no .env).")
+        return
+
+    cursor = conexao.cursor()
+    cursor.execute('SELECT id FROM usuarios WHERE email = ?', (email,))
+    if cursor.fetchone():
+        return
+
+    from src.utilitarios.senhas import gerar_hash
+    cursor.execute(
+        'INSERT INTO usuarios (email, senha_hash) VALUES (?, ?)',
+        (email, gerar_hash(senha))
+    )
+    conexao.commit()
+    print(f"Usuário demo criado: {email} (credenciais em api/.env)")
+
 
 if __name__ == "__main__":
     inicializar_banco()

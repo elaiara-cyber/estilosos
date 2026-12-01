@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from fastapi import FastAPI, Request
+from fastapi.exceptions import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,6 +11,7 @@ caminho_env = Path(__file__).resolve().parent.parent / '.env'
 load_dotenv(dotenv_path=caminho_env)
 
 from .rotas.quiz_rotas import router as quiz_router
+from .rotas.auth_rotas import router as auth_router
 from .middlewares.seguranca import RateLimitMiddleware, SecurityHeadersMiddleware
 
 app = FastAPI(title="API Estilosos - Quiz de Estilo")
@@ -33,7 +35,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router, prefix="/api")
 app.include_router(quiz_router, prefix="/api")
+
+
+@app.exception_handler(HTTPException)
+async def tratar_erro_http(request: Request, exc: HTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={'sucesso': False, 'mensagem': exc.detail}
+    )
+
 
 @app.get("/api/health")
 def health_check():

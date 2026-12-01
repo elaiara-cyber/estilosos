@@ -1,0 +1,263 @@
+{
+  "navbar": {
+    "selecionarIdioma": "Select language: {{idioma}}",
+    "sair": "Log out"
+  },
+  "login": {
+    "tituloEntrar": "Welcome back!",
+    "tituloCadastrar": "Create your account",
+    "subtituloEntrar": "Sign in with your email and password to find out which style is yours.",
+    "subtituloCadastrar": "Register an email and a password to start the style quiz.",
+    "email": "Email",
+    "senha": "Password",
+    "placeholderEmail": "you@email.com",
+    "placeholderSenha": "At least 6 characters",
+    "entrar": "Sign in",
+    "cadastrar": "Create account",
+    "verificando": "Verifying...",
+    "criando": "Creating account...",
+    "trocarParaCadastrar": "Don't have an account? Create one now",
+    "trocarParaEntrar": "Already have an account? Sign in",
+    "demo": "Demo account: {{email}} / {{senha}}",
+    "erroCredenciais": "Incorrect email or password.",
+    "erroJaCadastrado": "This email is already registered.",
+    "erroFormulario": "Check your email and password (at least 6 characters)."
+  },
+  "onboarding": {
+    "badge": "Personal Style Recommender",
+    "tituloAntes": "Discover your",
+    "tituloDestaque": "Style",
+    "subtitulo": "Answer a quick 20-question quiz and find out which style archetype matches you best. Minimalist, Streetwear, Classic, Boho or Casual Chic.",
+    "tagPerguntas": "20 Questions",
+    "tagEstilos": "5 Styles",
+    "tagResultado": "Instant Result",
+    "tagStack": "React + FastAPI + SQLite",
+    "cta": "Start Style Quiz",
+    "desenvolvidoPor": "Developed by"
+  },
+  "quiz": {
+    "progresso": "Question {{atual}} of {{total}}",
+    "carregando": "Loading questions...",
+    "salvando": "Saving answer...",
+    "tentarNovamente": "Try again",
+    "erroCarregar": "Error loading the quiz. Check if the API is running.",
+    "erroSalvar": "Error saving answer."
+  },
+  "resultado": {
+    "badge": "Result Calculated via FastAPI + SQLite",
+    "titulo": "Your Style is:",
+    "pontuacao": "{{pts}} points out of {{total}} possible",
+    "dicas": "Practical Tips",
+    "compativeis": "Compatible Styles",
+    "pontos": "{{pts}} points",
+    "pontuacaoCompleta": "Full Score",
+    "carregando": "Calculating your style...",
+    "refazer": "Retake Quiz",
+    "erroCalcular": "Error calculating result."
+  },
+  "erros": {
+    "conexao": "Connection error with the API."
+  },
+  "perguntas": {
+    "1": {
+      "texto": "Which of these footwear + bag combinations suits you best?",
+      "opcoes": {
+        "1": "Subtle ballet flat with clean lines + plain bag with no compartments.",
+        "2": "Chunky lug-sole boots or platform sneakers + crossbody bag with chains.",
+        "3": "Classic pointed-toe pumps + structured genuine leather bag.",
+        "4": "Leather block-heel sandals + handmade straw or fringe bag.",
+        "5": "Modern casual white sneakers + elegant contemporary shoulder bag."
+      }
+    },
+    "2": {
+      "texto": "If your style were a travel destination, where would you go?",
+      "opcoes": {
+        "6": "Copenhagen: clean design, architecture focus, straight silhouettes and functionality.",
+        "7": "New York: fast pace, urban culture, graffiti and lots of sneakers on the asphalt.",
+        "8": "London: tradition, impeccable tailoring, classic elegance and restraint.",
+        "9": "Ibiza or Tulum: fluid pieces, contact with nature and a handcrafted vibe.",
+        "10": "Paris: the perfect middle ground, looking polished and effortlessly chic."
+      }
+    },
+    "3": {
+      "texto": "What is your relationship with prints?",
+      "opcoes": {
+        "11": "I avoid them as much as possible. I prefer to stick strictly to solid color blocks.",
+        "12": "I like graphic prints, bold logos or modern camouflage.",
+        "13": "I prefer traditional ones, like subtle pinstripes, classic plaid or polka dots.",
+        "14": "I love nature-inspired prints, like rustic florals or ethnic patterns.",
+        "15": "I prefer very clean thin horizontal stripes or subtle geometric patterns."
+      }
+    },
+    "4": {
+      "texto": "When choosing accessories (earrings, necklaces, watches), you prefer:",
+      "opcoes": {
+        "16": "I hardly wear any, I like to keep the look as clean and free as possible.",
+        "17": "Caps, heavy chains and bold geometric earrings.",
+        "18": "Traditional, timeless pieces, like pearls and a structured metal watch.",
+        "19": "Handcrafted collar necklaces, large hoops and aged silver rings.",
+        "20": "A subtle mix of thin modern hoops and sophisticated sunglasses."
+      }
+    },
+    "5": {
+      "texto": "Which color palette makes your eyes light up?",
+      "opcoes": {
+        "21": "Fully monochromatic: only black, white and grey.",
+        "22": "Urban contrast: dark tones mixed with pops of neon or electric blue.",
+        "23": "Traditional sober colors: navy, wine red, beige and black.",
+        "24": "Warm earthy tones: terracotta, mustard, olive green and brown.",
+        "25": "Sophisticated neutrals: light blue, quartz pink, heather grey and khaki."
+      }
+    },
+    "6": {
+      "texto": "How do you spend most of your week?",
+      "opcoes": {
+        "26": "In a practical, fast routine where I standardize my clothes to save time.",
+        "27": "In creative, dynamic environments (agencies, the street, events) where I can be bold.",
+        "28": "In a traditional corporate workplace with a formal dress code.",
+        "29": "In laid-back places, outdoors or studios focused on art and wellness.",
+        "30": "In a hybrid setup or casual meetings, alternating between office and leisure."
+      }
+    },
+    "7": {
+      "texto": "What can't be missing from your everyday look?",
+      "opcoes": {
+        "31": "Clean lines and reliable basics that take no effort to match.",
+        "32": "Total freedom of movement, oversized fit and functional utility pockets.",
+        "33": "An impeccable fit that instantly conveys respect, seriousness and professionalism.",
+        "34": "Light, natural fabrics and textures that bring a sense of freedom and comfort.",
+        "35": "A refined touch combined with comfortable pieces, blending chic and relaxed."
+      }
+    },
+    "8": {
+      "texto": "When you have an evening event right after work, what do you do?",
+      "opcoes": {
+        "36": "I just change my lipstick, since my straight-line outfits already work for any hour.",
+        "37": "I swap my daytime shoes for statement boots and add a windbreaker jacket.",
+        "38": "I carry a complete formal look in my bag or car to change from scratch.",
+        "39": "I prefer to go home and get ready to switch the whole proposal to something fluid.",
+        "40": "I wear the same outfit, just adding a blazer or swapping the accessory."
+      }
+    },
+    "9": {
+      "texto": "How often do you wear high heels?",
+      "opcoes": {
+        "41": "Never, I'm on team flats and minimalist heelless shoes.",
+        "42": "Not at all, my routine requires comfortable sneakers on my feet all day.",
+        "43": "Almost every day, pumps and stilettos are part of my identity.",
+        "44": "Rarely, and when I do I prefer chunky wooden heels or rustic boots.",
+        "45": "Only for important meetings, favoring pointed-toe flats or block heels."
+      }
+    },
+    "10": {
+      "texto": "What is your patience level for ironing clothes?",
+      "opcoes": {
+        "46": "Zero patience. I prefer technical fabrics that come off the clothesline ready to wear.",
+        "47": "I don't iron. I like the relaxed drape of sweatshirts and heavyweight cotton tees.",
+        "48": "I insist on ironing everything perfectly to keep lines and creases sharp.",
+        "49": "I only iron the essentials, accepting the natural wrinkling of rustic fabrics like linen.",
+        "50": "I only iron key lightweight tailoring pieces, pairing them with practical knitwear."
+      }
+    },
+    "11": {
+      "texto": "What phrase do you most often say (or think) when you look in the mirror?",
+      "opcoes": {
+        "51": "\"My clothes are functional, but it seems I always have the same look.\"",
+        "52": "\"I like urban clothes, but I'm afraid of looking too childish or sloppy.\"",
+        "53": "\"I'm put-together, but I feel my look is too rigid or stuck in time.\"",
+        "54": "\"I look elegant for work, but I don't feel like myself in these formal clothes.\"",
+        "55": "\"I love basic and casual pieces, but I struggle to make them look chic.\""
+      }
+    },
+    "12": {
+      "texto": "What are your clothes shopping habits like?",
+      "opcoes": {
+        "56": "I'm cold and calculating: I only buy planned replacements of essential items.",
+        "57": "I impulse-buy launches from modern brands or exclusive collections.",
+        "58": "I shop the traditional way, only when I have a formal event scheduled.",
+        "59": "I love browsing slowly through vintage thrift stores, local fairs or craft shops.",
+        "60": "I look for deals on good contemporary brands to invest in wildcard pieces."
+      }
+    },
+    "13": {
+      "texto": "What is your biggest complaint about the clothes you already have?",
+      "opcoes": {
+        "61": "They lose color or shape quickly because they aren't highly durable.",
+        "62": "They're too casual and I can't wear them to a dinner or serious event.",
+        "63": "They became too frumpy and don't convey dynamism or modernity.",
+        "64": "They're too tied to one season and hard to adapt for winter/summer.",
+        "65": "I'm missing interesting third pieces to give jeans an elegant finish."
+      }
+    },
+    "14": {
+      "texto": "What is your biggest fear when hiring a stylist/consultant?",
+      "opcoes": {
+        "66": "That they'll push me to buy unnecessary accessories and hoard things.",
+        "67": "That they'll strip my urban authenticity and force me to wear office clothes.",
+        "68": "That they'll push fleeting trends and ruin my timeless style.",
+        "69": "That they won't understand my emotional attachment to old pieces and tell me to throw everything away.",
+        "70": "That they'll complicate my process and create difficult, uncomfortable looks."
+      }
+    },
+    "15": {
+      "texto": "What changed in your life recently that made you want a style change?",
+      "opcoes": {
+        "71": "My body or lifestyle changed and I need an ultra-functional wardrobe base.",
+        "72": "I joined a creative/artistic environment and I want my clothes to show attitude.",
+        "73": "I got promoted and I need to convey more respect, seriousness and leadership.",
+        "74": "I went through big inner changes and I want to reclaim my free, artistic essence.",
+        "75": "I started working in a hybrid setup and I need to balance home comfort with elegance."
+      }
+    },
+    "16": {
+      "texto": "If you got a free shopping voucher right now, what would be your priority?",
+      "opcoes": {
+        "76": "An authorial brand focused on clean geometric cuts and logo-free pieces.",
+        "77": "A concept store to buy rare sneakers and jackets with a strong identity.",
+        "78": "A premium shirting or tailoring shop to order a made-to-measure blazer.",
+        "79": "A craft atelier or thrift shop known for its tunics, scarves and unique accessories.",
+        "80": "A contemporary boutique to buy silk blouses and perfect jeans."
+      }
+    },
+    "17": {
+      "texto": "Which of these pieces is the true \"heart\" of your closet today?",
+      "opcoes": {
+        "81": "An impeccable white Egyptian cotton straight-cut T-shirt.",
+        "82": "A bomber jacket, a heavy hoodie or a statement windbreaker.",
+        "83": "A traditional structured blazer or tailored dress trousers.",
+        "84": "A long fluid printed dress or a comfortable embroidered tunic.",
+        "85": "A stylish third piece (like a light trench coat or thin cardigan) over the jeans."
+      }
+    },
+    "18": {
+      "texto": "How organized is your wardrobe today?",
+      "opcoes": {
+        "86": "Extremely minimal: I own very few pieces, but they all match each other.",
+        "87": "Full of comfortable clothes mixed with caps, boxed sneakers and sweatshirts.",
+        "88": "Strictly separated by color, hanger type and ironed formal wear.",
+        "89": "A bit messy, full of fluid fabrics, different textures and hanging scarves.",
+        "90": "Visually tidy, but I feel it lacks a better connection between casual and chic pieces."
+      }
+    },
+    "19": {
+      "texto": "When choosing a piece of clothing, what comes first in your decision?",
+      "opcoes": {
+        "91": "Durability and the absence of visual excess in the design of the piece.",
+        "92": "The exclusivity of the urban model and the brand's impact on the street scene.",
+        "93": "The traditional cut, the alignment of the seams and the air of sophistication.",
+        "94": "The fabric's origin (natural like cotton/linen) and the handcrafted feel of the finish.",
+        "95": "Versatility: knowing whether I can wear the piece with sneakers and with heels."
+      }
+    },
+    "20": {
+      "texto": "Which of these style goals sounds like \"paradise\" to you?",
+      "opcoes": {
+        "96": "Getting dressed impeccably in under 5 minutes by picking neutral pieces.",
+        "97": "Mastering street layering without losing my relaxed essence.",
+        "98": "Walking into any business meeting knowing my image conveys maximum authority.",
+        "99": "Putting together looks full of expressive personality, rustic textures and lots of freedom.",
+        "100": "Traveling with just a small suitcase and having elegant combinations for any occasion."
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "navbar": {
+    "selecionarIdioma": "Selecionar idioma: {{idioma}}",
+    "sair": "Sair"
+  },
+  "login": {
+    "tituloEntrar": "Bem-vinda(o) de volta!",
+    "tituloCadastrar": "Crie sua conta",
+    "subtituloEntrar": "Entre com seu e-mail e senha para descobrir qual estilo é o seu.",
+    "subtituloCadastrar": "Cadastre um e-mail e uma senha para começar o quiz de estilo.",
+    "email": "E-mail",
+    "senha": "Senha",
+    "placeholderEmail": "seu@email.com",
+    "placeholderSenha": "Mínimo de 6 caracteres",
+    "entrar": "Entrar",
+    "cadastrar": "Criar conta",
+    "verificando": "Verificando...",
+    "criando": "Criando conta...",
+    "trocarParaCadastrar": "Ainda não tem conta? Criar agora",
+    "trocarParaEntrar": "Já tem uma conta? Entrar",
+    "demo": "Conta demo: {{email}} / {{senha}}",
+    "erroCredenciais": "E-mail ou senha incorretos.",
+    "erroJaCadastrado": "Este e-mail já está cadastrado.",
+    "erroFormulario": "Confira o e-mail e a senha (mínimo de 6 caracteres)."
+  },
+  "onboarding": {
+    "badge": "Recomendador de Estilo Pessoal",
+    "tituloAntes": "Descubra seu",
+    "tituloDestaque": "Estilo",
+    "subtitulo": "Responda um quiz rápido de 20 perguntas e descubra qual arquetipo de estilo combina mais com você. Minimalista, Streetwear, Classico, Boho ou Casual Chic.",
+    "tagPerguntas": "20 Perguntas",
+    "tagEstilos": "5 Estilos",
+    "tagResultado": "Resultado Instantâneo",
+    "tagStack": "React + FastAPI + SQLite",
+    "cta": "Iniciar Quiz de Estilo",
+    "desenvolvidoPor": "Desenvolvido por"
+  },
+  "quiz": {
+    "progresso": "Pergunta {{atual}} de {{total}}",
+    "carregando": "Carregando perguntas...",
+    "salvando": "Salvando resposta...",
+    "tentarNovamente": "Tentar novamente",
+    "erroCarregar": "Erro ao carregar o quiz. Verifique se a API está rodando.",
+    "erroSalvar": "Erro ao salvar resposta."
+  },
+  "resultado": {
+    "badge": "Resultado Calculado via FastAPI + SQLite",
+    "titulo": "Seu Estilo é:",
+    "pontuacao": "{{pts}} pontos de {{total}} possíveis",
+    "dicas": "Dicas Práticas",
+    "compativeis": "Estilos Compatíveis",
+    "pontos": "{{pts}} pontos",
+    "pontuacaoCompleta": "Pontuação Completa",
+    "carregando": "Calculando seu estilo...",
+    "refazer": "Refazer Quiz",
+    "erroCalcular": "Erro ao calcular resultado."
+  },
+  "erros": {
+    "conexao": "Erro de conexao com a API."
+  }
+}

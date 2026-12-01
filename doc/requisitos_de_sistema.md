@@ -86,12 +86,14 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 
 | ID | Requisito | Implementação | Critério |
 |---|---|---|---|
-| SEC-001 | Proteção contra XSS | `html.escape()` em todos os inputs sanitizados via Pydantic | Zero vulnerabilidade XSS |
-| SEC-002 | Validação de entradas | Pydantic models com tipos estritos e `model_validator` | Rejeição de inputs inválidos |
+| SEC-001 | Proteção contra XSS | Utilitário `sanitizar()` com `html.escape()` em `validadores.py`; respostas do quiz são apenas IDs numéricos/UUID | Zero vulnerabilidade XSS |
+| SEC-002 | Validação de entradas | Tipos e faixas validados nos controladores; `Query` do FastAPI valida `sessao_id` (5–100 chars) | Rejeição de inputs inválidos |
 | SEC-003 | Integridade referencial | FOREIGN KEYs habilitadas no SQLite | Zero dados órfãos |
 | SEC-004 | Prevenção de SQL Injection | Prepared statements (parâmetros `?`) em todas as queries | Zero SQL injection |
 | SEC-005 | CORS configurável | Middleware CORS com origem permitida via variável de ambiente | Apenas origens autorizadas |
 | SEC-006 | Não exposição de secrets | Arquivo `.env` no `.gitignore`; chaves nunca hardcoded | Zero secrets no repositório |
+| SEC-007 | Headers de segurança | `SecurityHeadersMiddleware` (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`) | Headers presentes em todas as respostas |
+| SEC-008 | Rate limit | `RateLimitMiddleware`: 60 req/min por IP em `/api` (`RATE_LIMIT_PER_MINUTE`) | `429` ao exceder o limite |
 
 ### 4.1 Diretrizes de Segurança
 
@@ -211,6 +213,7 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 | 400 | Bad Request | Dados mal formatados ou campos obrigatórios ausentes |
 | 404 | Not Found | Recurso não encontrado ou rota inexistente |
 | 422 | Unprocessable Entity | Validação de negócio falhou (ex: sessão sem respostas) |
+| 429 | Too Many Requests | Rate limit por IP excedido em rotas `/api` |
 | 500 | Internal Server Error | Erro interno do servidor |
 
 ### 6.5 Middlewares
@@ -218,6 +221,8 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 | Middleware | Configuração | Finalidade |
 |---|---|---|
 | CORS | `allow_origins`, `allow_methods=["*"]`, `allow_headers=["*"]` | Cross-origin requests |
+| SecurityHeaders | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` | Endurecimento do navegador |
+| RateLimit | Janela deslizante de 60s por IP; limite via `RATE_LIMIT_PER_MINUTE` (padrão 60) | Anti-spam/bots; retorna `429` |
 | SPA Fallback | Catch-all `/{path}` serve `index.html` | Navegação client-side |
 
 ---
@@ -281,6 +286,7 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 | INT-002 | Modo produção | FastAPI serve arquivos estáticos de `frontend/dist/` |
 | INT-003 | Formato de dados | JSON com `Content-Type: application/json` |
 | INT-004 | CORS | Middleware configurado via env `ORIGEM_PERMITIDA` |
+| INT-005 | Rate limit | Janela de 60s por IP em `/api`, configurável via `RATE_LIMIT_PER_MINUTE` |
 
 ### 8.2 Fluxo de Dados do Quiz
 
@@ -308,7 +314,7 @@ Este documento especifica os requisitos técnicos de sistema do projeto **Estilo
 |---|---|---|
 | DEP-001 | Build do frontend | `npm run build` → gera `frontend/dist/` |
 | DEP-002 | Serviço único | FastAPI serve API + arquivos estáticos na porta 3000 |
-| DEP-003 | Variáveis de ambiente | `PORT`, `ORIGEM_PERMITIDA` via `.env` ou env do sistema |
+| DEP-003 | Variáveis de ambiente | `PORT`, `ORIGEM_PERMITIDA`, `RATE_LIMIT_PER_MINUTE` via `.env` ou env do sistema |
 | DEP-004 | Banco de dados | Arquivo SQLite persistido em `api/db/landing.db` |
 
 ### 9.3 Checklist de Deploy

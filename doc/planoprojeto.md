@@ -9,7 +9,7 @@
 ## 0. Stack Tecnológico Oficial
 
 * **Front-end:** React 18 (Vite + Tailwind CSS v3) — componentes reativos com JSX e React Hooks (`useState`, `useEffect`), comunicação assíncrona via `fetch` com a API.
-* **Back-end:** Python 3.13 + FastAPI + Uvicorn — API RESTful de alta performance, com Pydantic e validadores (`html.escape`) para sanitização anti-XSS, e Middleware CORS.
+* **Back-end:** Python 3.13 + FastAPI + Uvicorn — API RESTful de alta performance, com validação de entradas, utilitário de sanitização (`html.escape`), Middleware CORS, headers de segurança e rate limit em memória (`RATE_LIMIT_PER_MINUTE`, padrão 60 req/min por IP).
 * **Banco de Dados:** SQLite (sqlite3) — relacional embutido com *Prepared Statements* e modo WAL.
 * **Estrutura:** Backend em `api/` (rotas, controladores, utilitários) e Frontend em `frontend/` (componentes React), servidos em modo dev nas portas **3000** (FastAPI) e **5173** (Vite), com proxy `/api → localhost:3000` configurado no `vite.config.js`.
 
@@ -86,7 +86,8 @@ A estética oficial do projeto é o tema claro **Rose Pink**, definida no `tailw
   * `api/iniciar_banco.py` — Tabelas `quiz_estilos`, `quiz_perguntas`, `quiz_opcoes`, `quiz_sessoes`, `quiz_respostas` com seed de dados (5 estilos, 20 perguntas, 100 opções).
   * `api/src/controladores/quiz_controlador.py` — Lógica de pontuação, cálculo de resultado, listagem de perguntas, criação de sessão e validação de respostas.
   * `api/src/rotas/quiz_rotas.py` — Endpoints RESTful: `POST /api/quiz/sessao`, `GET /api/quiz/perguntas`, `GET /api/quiz/estilos`, `POST /api/quiz/resposta`, `GET /api/quiz/resultado`.
-  * `api/src/app.py` — Inclusão do router via `app.include_router(quiz_router, prefix="/api")` e endpoint de health check.
+  * `api/src/middlewares/seguranca.py` — `SecurityHeadersMiddleware` (headers HTTP de proteção) e `RateLimitMiddleware` (janela de 60s por IP em `/api`, retorno `429`).
+  * `api/src/app.py` — Inclusão do router via `app.include_router(quiz_router, prefix="/api")`, middlewares de segurança, CORS e endpoint de health check.
 * **Entregável:** Endpoints de API funcionais, validados e sanitizados.
 
 ### Fase 3: Desenvolvimento do Front-end ✅ CONCLUÍDA
@@ -117,18 +118,18 @@ estilosos/
 │   ├── main.py                          # Entrypoint Uvicorn (PORT=3000, inicializa banco)
 │   ├── iniciar_banco.py                 # Schema quiz_* + seed (5 estilos, 20 perguntas, 100 opções)
 │   ├── requirements.txt                 # fastapi, uvicorn, pydantic, python-dotenv
-│   ├── package.json                     # Atalho legado
 │   ├── db/landing.db                    # SQLite WAL (ignorado no git)
 │   └── src/
 │       ├── __init__.py
-│       ├── app.py                       # FastAPI app, CORS, router, estáticos + SPA fallback
-│       ├── server.js / server.py        # LEGADOS (não usados)
+│       ├── app.py                       # FastAPI app, CORS, middlewares, router, estáticos + SPA fallback
 │       ├── config/
 │       │   └── conexao_banco.py         # dict_factory + WAL + foreign_keys ON
 │       ├── controladores/
 │       │   └── quiz_controlador.py      # Sessão UUID, upsert DELETE+INSERT, cálculo resultado
 │       ├── rotas/
 │       │   └── quiz_rotas.py            # /quiz/perguntas, /quiz/estilos, /quiz/sessao, /quiz/resposta, /quiz/resultado
+│       ├── middlewares/
+│       │   └── seguranca.py             # SecurityHeaders + RateLimit (429)
 │       └── utilitarios/
 │           └── validadores.py           # sanitizar() com html.escape
 ├── frontend/
@@ -166,6 +167,8 @@ estilosos/
 | `POST` | `/api/quiz/resposta` | Upsert `DELETE+INSERT` por sessão; valida FKs | 201 / 404 / 422 |
 | `GET` | `/api/quiz/resultado?sessao_id=...` | `{estilo_principal, pontuacao_principal/total, estilos_secundarios, todas_pontuacoes}` | 200 / 404 / 422 |
 | `GET` | `/{full_path}` | SPA fallback — estáticos ou index.html; 404 JSON se `api*` | 200 / 404 |
+
+> Rotas `/api` aplicam rate limit por IP (`RATE_LIMIT_PER_MINUTE`, padrão 60/min) e retornam `429` ao exceder; todas as respostas recebem headers de segurança.
 
 ---
 

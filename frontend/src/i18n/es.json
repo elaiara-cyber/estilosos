@@ -1,0 +1,263 @@
+{
+  "navbar": {
+    "selecionarIdioma": "Seleccionar idioma: {{idioma}}",
+    "sair": "Salir"
+  },
+  "login": {
+    "tituloEntrar": "¡Bienvenida de nuevo!",
+    "tituloCadastrar": "Crea tu cuenta",
+    "subtituloEntrar": "Inicia sesión con tu correo y contraseña para descubrir cuál es tu estilo.",
+    "subtituloCadastrar": "Registra un correo y una contraseña para comenzar el quiz de estilo.",
+    "email": "Correo",
+    "senha": "Contraseña",
+    "placeholderEmail": "tu@correo.com",
+    "placeholderSenha": "Mínimo 6 caracteres",
+    "entrar": "Iniciar sesión",
+    "cadastrar": "Crear cuenta",
+    "verificando": "Verificando...",
+    "criando": "Creando cuenta...",
+    "trocarParaCadastrar": "¿Aún no tienes cuenta? Crear ahora",
+    "trocarParaEntrar": "¿Ya tienes cuenta? Iniciar sesión",
+    "demo": "Cuenta demo: {{email}} / {{senha}}",
+    "erroCredenciais": "Correo o contraseña incorrectos.",
+    "erroJaCadastrado": "Este correo ya está registrado.",
+    "erroFormulario": "Revisa el correo y la contraseña (mínimo 6 caracteres)."
+  },
+  "onboarding": {
+    "badge": "Recomendador de Estilo Personal",
+    "tituloAntes": "Descubre tu",
+    "tituloDestaque": "Estilo",
+    "subtitulo": "Responde un quiz rápido de 20 preguntas y descubre qué arquetipo de estilo combina más contigo. Minimalista, Streetwear, Clásico, Boho o Casual Chic.",
+    "tagPerguntas": "20 Preguntas",
+    "tagEstilos": "5 Estilos",
+    "tagResultado": "Resultado Instantáneo",
+    "tagStack": "React + FastAPI + SQLite",
+    "cta": "Iniciar Quiz de Estilo",
+    "desenvolvidoPor": "Desarrollado por"
+  },
+  "quiz": {
+    "progresso": "Pregunta {{atual}} de {{total}}",
+    "carregando": "Cargando preguntas...",
+    "salvando": "Guardando respuesta...",
+    "tentarNovamente": "Intentar de nuevo",
+    "erroCarregar": "Error al cargar el quiz. Verifica que la API esté funcionando.",
+    "erroSalvar": "Error al guardar la respuesta."
+  },
+  "resultado": {
+    "badge": "Resultado Calculado via FastAPI + SQLite",
+    "titulo": "Tu Estilo es:",
+    "pontuacao": "{{pts}} puntos de {{total}} posibles",
+    "dicas": "Consejos Prácticos",
+    "compativeis": "Estilos Compatibles",
+    "pontos": "{{pts}} puntos",
+    "pontuacaoCompleta": "Puntuación Completa",
+    "carregando": "Calculando tu estilo...",
+    "refazer": "Repetir Quiz",
+    "erroCalcular": "Error al calcular el resultado."
+  },
+  "erros": {
+    "conexao": "Error de conexión con la API."
+  },
+  "perguntas": {
+    "1": {
+      "texto": "¿Cuál de estas combinaciones de calzado + bolso combina más contigo?",
+      "opcoes": {
+        "1": "Sapatilla discreta de trazo limpio + bolso liso sin divisiones.",
+        "2": "Botas de suela chunky o sneakers de plataforma + bolso cruzado con cadenas.",
+        "3": "Scarpín clásico de punta fina + bolso estructurado de cuero genuino.",
+        "4": "Sandalia de tacón bloque de cuero + bolso artesanal de paja o flecos.",
+        "5": "Sneakers blancos casuales modernos + bolso de hombro contemporáneo y elegante."
+      }
+    },
+    "2": {
+      "texto": "Si tu estilo fuera un destino de viaje, ¿a dónde irías?",
+      "opcoes": {
+        "6": "Copenhague: diseño limpio, enfoque en la arquitectura, siluetas rectas y funcionalidad.",
+        "7": "Nueva York: ritmo acelerado, cultura urbana, grafitis y muchos sneakers en el asfalto.",
+        "8": "Londres: tradición, sastrería impecable, elegancia clásica y sobriedad.",
+        "9": "Ibiza o Tulum: piezas fluidas, contacto con la naturaleza y una vibra artesanal.",
+        "10": "París: punto medio perfecto, parecer arreglada y chic sin esfuerzo."
+      }
+    },
+    "3": {
+      "texto": "¿Cuál es tu relación con los estampados?",
+      "opcoes": {
+        "11": "Las evito al máximo. Prefiero centrarme estrictamente en bloques de colores lisos.",
+        "12": "Me gustan los estampados gráficos, los logos llamativos o los camuflajes modernos.",
+        "13": "Prefiero los tradicionales, como rayas de tiza sutiles, cuadros clásicos o lunares.",
+        "14": "Adoro los estampados de la naturaleza, como florales rústicos o dibujos étnicos.",
+        "15": "Prefiero rayas finas horizontales muy limpias o geométricos discretos."
+      }
+    },
+    "4": {
+      "texto": "A la hora de elegir accesorios (aretes, collares, relojes), ¿qué prefieres?",
+      "opcoes": {
+        "16": "Casi no uso, prefiero mantener el look lo más limpio y despejado posible.",
+        "17": "Gorras, cadenas pesadas y aretes geométricos bien marcados.",
+        "18": "Piezas tradicionales y atemporales, como perlas y un reloj de metal estructurado.",
+        "19": "Collares largos artesanales, aros grandes y anillos de plata envejecida.",
+        "20": "Una mezcla discreta de aros finos modernos y gafas de sol sofisticadas."
+      }
+    },
+    "5": {
+      "texto": "¿Qué paleta de colores hace brillar tus ojos?",
+      "opcoes": {
+        "21": "Totalmente monocromática: solo negro, blanco y gris.",
+        "22": "Contraste urbano: tonos oscuros mezclados con toques de neón o azul eléctrico.",
+        "23": "Colores sobrios tradicionales: azul marino, vino, bege y negro.",
+        "24": "Tonos tierra y cálidos: terracota, mostaza, verde oliva y marrón.",
+        "25": "Tonos neutros sofisticados: azul claro, rosa cuarzo, gris jaspeado y caqui."
+      }
+    },
+    "6": {
+      "texto": "¿Cómo pasas la mayor parte de tu semana?",
+      "opcoes": {
+        "26": "En una rutina práctica y rápida, donde estandarizo mi ropa para ganar tiempo.",
+        "27": "En entornos creativos y dinámicos (agencias, calle, eventos) donde puedo atreverme.",
+        "28": "En un entorno corporativo tradicional con código de vestimenta formal.",
+        "29": "En lugares relajados, al aire libre o estudios orientados al arte y el bienestar.",
+        "30": "En esquema híbrido o reuniones casuales, alternando entre oficina y ocio."
+      }
+    },
+    "7": {
+      "texto": "¿Qué no puede faltar en un look para tu día a día?",
+      "opcoes": {
+        "31": "Líneas limpias y básicos acertados que no requieren esfuerzo para combinar.",
+        "32": "Libertad total de movimiento, calce oversize y bolsillos funcionales utilitarios.",
+        "33": "Un calce impecable que transmita respeto, seriedad y profesionalismo inmediatos.",
+        "34": "Tejidos ligeros, naturales y texturas que aporten una sensación de libertad y comodidad.",
+        "35": "Un toque refinado combinado con piezas cómodas, uniendo lo chic con lo desenfadado."
+      }
+    },
+    "8": {
+      "texto": "Cuando tienes un evento por la noche directo del trabajo, ¿qué haces?",
+      "opcoes": {
+        "36": "Solo cambio el lápiz de labios, pues mi ropa de trazo recto ya sirve para cualquier hora.",
+        "37": "Cambio el zapato del día por una bota llamativa y añado una chaqueta cortavientos.",
+        "38": "Llevo un look formal completo en el bolso o el coche para cambiarme desde cero.",
+        "39": "Prefiero ir a casa a arreglarme para cambiar totalmente la propuesta por algo fluido.",
+        "40": "Voy con la misma ropa del día, solo añadiendo un blazer o cambiando el accesorio."
+      }
+    },
+    "9": {
+      "texto": "¿Con qué frecuencia usas zapatos de tacón alto?",
+      "opcoes": {
+        "41": "Nunca uso, soy del equipo de flats y zapatos sin tacón de diseño minimalista.",
+        "42": "No uso de ninguna manera, mi rutina exige sneakers cómodos en los pies todo el día.",
+        "43": "Uso casi todos los días, los scarpines y tacones finos forman parte de mi identidad.",
+        "44": "Rara vez uso, y cuando uso prefiero tacones gruesos de madera o botas rústicas.",
+        "45": "Solo en reuniones importantes, priorizando zapatos de punta fina o tacones bloque."
+      }
+    },
+    "10": {
+      "texto": "¿Cuál es tu nivel de paciencia para planchar la ropa?",
+      "opcoes": {
+        "46": "Cero paciencia. Prefiero tejidos técnicos que salen del tendedero listos para vestir.",
+        "47": "No plancho. Me gusta el calce desenfadado de sudaderas y camisetas de algodón grueso.",
+        "48": "Insisto en plancharlo todo perfectamente para mantener las líneas y pliegues alineados.",
+        "49": "Solo plancho lo esencial, aceptando el arrugado natural de tejidos rústicos como el lino.",
+        "50": "Solo plancho piezas clave de sastrería ligera, combinándolas con prendas de punto prácticas."
+      }
+    },
+    "11": {
+      "texto": "¿Qué frase dices (o piensas) más al mirarte al espejo?",
+      "opcoes": {
+        "51": "\"Mi ropa es funcional, pero parece que siempre tengo la misma cara.\"",
+        "52": "\"Me gusta la ropa urbana, pero me da miedo parecer demasiado infantil o desaliñada.\"",
+        "53": "\"Estoy arreglada, pero siento que mi look es demasiado rígido o estancado en el tiempo.\"",
+        "54": "\"Estoy elegante para el trabajo, pero siento que no soy yo misma con esta ropa formal.\"",
+        "55": "\"Amo las piezas básicas y casuales, pero me cuesta hacerlas parecer chic.\""
+      }
+    },
+    "12": {
+      "texto": "¿Suelen ser tus compras de ropa así?",
+      "opcoes": {
+        "56": "Soy fría y calculadora: solo compro reposiciones planificadas de artículos esenciales.",
+        "57": "Compro por impulso lanzamientos de marcas modernas o colecciones exclusivas.",
+        "58": "Compro de forma tradicional, centrándome solo cuando tengo un evento formal programado.",
+        "59": "Adoro buscar con calma en tiendas vintage, ferias locales o tiendas artesanales.",
+        "60": "Busco promociones de buenas marcas contemporáneas para invertir en piezas comodín."
+      }
+    },
+    "13": {
+      "texto": "¿Cuál es tu mayor queja sobre la ropa que ya tienes?",
+      "opcoes": {
+        "61": "Pierden el color o la forma rápidamente por no ser de alta durabilidad.",
+        "62": "Son demasiado casuales y no puedo usarlas en una cena o evento serio.",
+        "63": "Se volvieron demasiado anticuadas y no transmiten dinamismo ni modernidad.",
+        "64": "Están muy ligadas a una estación y son difíciles de adaptar al invierno/verano.",
+        "65": "Faltan terceras piezas interesantes para dar un acabado elegante al jeans."
+      }
+    },
+    "14": {
+      "texto": "¿Cuál es tu mayor miedo al contratar un estilista/consultor?",
+      "opcoes": {
+        "66": "Que intente hacerme comprar accesorios innecesarios y acumular cosas.",
+        "67": "Que me quite mi autenticidad urbana y me obligue a usar ropa de oficina.",
+        "68": "Que quiera proponer tendencias pasajeras y echar a perder mi estilo atemporal.",
+        "69": "Que no entienda mi apego afectivo a las piezas antiguas y me mande tirar todo.",
+        "70": "Que complique mi proceso y cree looks difíciles e incómodos."
+      }
+    },
+    "15": {
+      "texto": "¿Qué cambió en tu vida recientemente para que busques cambiar de estilo?",
+      "opcoes": {
+        "71": "Cambió mi cuerpo o mi estilo de vida y necesito una base de ropa ultra funcional.",
+        "72": "Entré en un entorno creativo/artístico y quiero que mi ropa muestre actitud.",
+        "73": "Subí de cargo en mi empresa y necesito transmitir más respeto, seriedad y liderazgo.",
+        "74": "Pasé por grandes cambios internos y quiero rescatar mi esencia libre y artística.",
+        "75": "Empecé a trabajar de forma híbrida y necesito equilibrar la comodidad de casa con la elegancia."
+      }
+    },
+    "16": {
+      "texto": "Si ganaras un vale de compras libre ahora, ¿cuál sería tu prioridad?",
+      "opcoes": {
+        "76": "Una marca autoral centrada en cortes geométricos limpios y piezas sin logotipos.",
+        "77": "Una tienda conceptual para comprar sneakers raros y chaquetas de fuerte identidad.",
+        "78": "Una camisería o sastrería premium para encargar un blazer a medida.",
+        "79": "Un atelier artesanal o tienda de segunda mano famosa por sus túnicas, bufandas y accesorios únicos.",
+        "80": "Una boutique contemporánea para comprar blusas de seda y pantalones jeans perfectos."
+      }
+    },
+    "17": {
+      "texto": "¿Cuál de estas piezas es el verdadero \"corazón\" de tu armario hoy?",
+      "opcoes": {
+        "81": "Una camiseta blanca impecable de algodón egipcio y corte recto.",
+        "82": "Una chaqueta bomber, sudadera con capucha pesada o cortavientos llamativo.",
+        "83": "Un blazer estructurado tradicional o un pantalón de sastrería.",
+        "84": "Un vestido largo fluido estampado o una túnica bordada cómoda.",
+        "85": "Una tercera pieza estilosa (como un trench coat ligero o un cárdigan fino) sobre el jeans."
+      }
+    },
+    "18": {
+      "texto": "¿Cómo está la organización de tu armario hoy?",
+      "opcoes": {
+        "86": "Extremadamente minimalista: tengo muy pocas piezas, pero todas combinan entre sí.",
+        "87": "Lleno de ropa cómoda mezclada con gorras, sneakers en cajas y sudaderas.",
+        "88": "Separado rigurosamente por colores, tipos de percha y ropa social planchada.",
+        "89": "Un poco desordenado, lleno de tejidos fluidos, texturas diferentes y bufandas colgadas.",
+        "90": "Visualmente ordenado, pero siento que falta una mejor conexión entre las piezas casuales y las chic."
+      }
+    },
+    "19": {
+      "texto": "Al elegir una prenda, ¿qué viene primero en tu decisión?",
+      "opcoes": {
+        "91": "La durabilidad y la ausencia de excesos visuales en el diseño de la prenda.",
+        "92": "La exclusividad del modelo urbano y el impacto de la marca en el escenario callejero.",
+        "93": "El corte tradicional, la alineación de las costuras y el aire de sofisticación.",
+        "94": "El origen del tejido (natural como algodón/lino) y el toque artesanal del acabado.",
+        "95": "La versatilidad: saber si puedo usar la prenda tanto con sneakers como con tacón."
+      }
+    },
+    "20": {
+      "texto": "¿Cuál de estas metas de estilo parece el \"paraíso\" para ti?",
+      "opcoes": {
+        "96": "Lograr arreglarme impecablemente en menos de 5 minutos eligiendo piezas neutras.",
+        "97": "Dominar el uso de capas urbanas sin perder mi esencia desenfadada.",
+        "98": "Entrar en cualquier reunión de negocios sabiendo que mi imagen transmite máxima autoridad.",
+        "99": "Montar looks llenos de personalidad expresiva, texturas rústicas y de forma muy libre.",
+        "100": "Viajar solo con una maleta pequeña y tener combinaciones elegantes para cualquier ocasión."
+      }
+    }
+  }
+}
